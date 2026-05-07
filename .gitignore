@@ -1,0 +1,12 @@
+/build/
+*.o
+*.elf
+*.bin
+*.uf2
+
+CMakeFiles/
+CMakeCache.txt
+
+.vscode/
+
+.DS_Store
