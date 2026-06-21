@@ -8,6 +8,7 @@
 #include "board.h"
 #include "config.h"
 #include "tb6612.h"
+#include "math_utils.h"
 #include "hardware/pwm.h"
 #include "hardware/gpio.h"
 
@@ -22,7 +23,13 @@ typedef struct {
     uint pwm_wrap;
 } tb6612_pico_hw_t;
 
-bool motors_init(void);
+typedef struct {
+    float battery_voltage;
+    uint16_t max_pwm;
+    uint16_t deadzone_pwm;
+} motor_config_t;
+
+bool motors_init(float battery_voltage);
 void motors_move(float speed, float steering);
 void motors_stop(void);
 void motors_set_stby(bool stby);

@@ -14,4 +14,8 @@ static inline float clampf(float value, float min, float max) {
     return (value > max) ? max : (value < min) ? min : value;
 }
 
+static inline int32_t clampi(int32_t value, int32_t min, int32_t max) {
+    return (value > max) ? max : (value < min) ? min : value;
+}
+
 #endif

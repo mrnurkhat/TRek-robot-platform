@@ -24,7 +24,7 @@
     ENCODERS CONFIGURATION
 ========================================================================== */
 #define ENCODER_TICKS_PER_REV           937.2f
-#define WHEEL_DIAMETER                  0.68f
+#define WHEEL_DIAMETER                  0.068f
 #define ENCODER_SPEED_LPF_ALPHA         0.6f
 
 /* ==========================================================================
@@ -42,7 +42,7 @@
 #define MPU6050_CALIB_SAMPLES           1000
 #define MPU6050_GYRO_OUT_RATE           ((MPU6050_DLPF_CFG == 0 || MPU6050_DLPF_CFG == 7) ? 8000.0f : 1000.0f)
 
-#define IMU_COMPLEMENTARY_ALPHA         0.97f
+#define IMU_COMPLEMENTARY_ALPHA         0.95f
 #define IMU_SAMPLE_RATE                 (MPU6050_GYRO_OUT_RATE / (1.0f + MPU6050_SMPLT_DIV))
 #define IMU_DT                          (1.0f / IMU_SAMPLE_RATE)
 
@@ -53,11 +53,12 @@
 #define HC06_TX_BUFFER_SIZE             256
 
 /* ==========================================================================
-    MOTORS DRIVER CONFIGURATION
+    MOTORS & DRIVER CONFIGURATION
 ========================================================================== */
-#define DRIVER_PWM_WRAP                 5999    
+#define DRIVER_PWM_WRAP                 4999    
+#define MOTOR_NOMINAL_VOLTAGE           6.0f
 #define MOTOR_SPEED_RANGE               100.0f
-#define MOTOR_DEADZONE                  5.0f
+#define MOTOR_DEADZONE_PWM              10
 
 /* ==========================================================================
     BALANCE PID CONFIGURATION
